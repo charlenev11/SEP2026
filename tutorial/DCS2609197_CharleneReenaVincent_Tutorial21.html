@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tutorial 21</title>
+
+<style>
+body{
+background-color:#fff4de;
+width:800px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+background-color:darkgreen;
+color:white;
+}
+
+h2{
+color:darkgreen;
+}
+
+div.box{
+background-color:white;
+border:1px solid;
+padding:15px;
+}
+
+.error{
+color:red;
+}
+
+#confirmation {
+color:green;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Public Library</h1>
+
+<div class="box">
+<h2>About the Library</h2>
+<p>This Public Library has served the community since 1985. Opening hours: Monday - Saturday, 9:00 AM - 8:00 PM.</p>
+</div>
+
+<div class="box">
+<h2>Facilities</h2>
+<ul>
+<li>Reading hall and study rooms</li>
+<li>Computer lab</li>
+<li>Children's study corner</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>Membership</h2>
+<p>Students: free. Adults: RM10 per year. Members can borrow up to 5 books for 2 weeks.</p>
+</div>
+
+<div class="box">
+<h2>Contact details</h2>
+<p>Address: abc<br>Phone: 0123456789<br>Email: info@library.com</p>
+</div>
+
+<div class="box">
+<h2>Search</h2>
+<input type=text id="searchInput" placeholder="Enter book title or author">
+<button onclick="searchBook()">Search</button>
+<p id="searchResult"></p>
+</div>
+
+<div class="box">
+<h2>Membership Registration</h2>
+Email:<input type=text id="email">
+<span class="error" id="emailError"></span>
+<br><br>
+
+Contact Number:<input type=text id="phone">
+<span class="error" id="phoneError"></span>
+<br><br>
+
+<button onclick="registerMember()">Register</button>
+<p id="confirmation"></p>
+</div>
+
+<script>
+function searchBook(){
+var keyword=document.getElementById("searchInput").value;
+document.getElementById("searchResult").innerHTML="Searching for: " + keyword;
+}
+
+function registerMember(){
+var email=document.getElementById("email").value;
+var phone=document.getElementById("phone").value;
+var valid=true;
+
+document.getElementById("emailError").innerHTML="";
+document.getElementById("phoneError").innerHTML="";
+document.getElementById("confirmation").innerHTML="";
+
+if (email==""){
+document.getElementById("emailError").innerHTML="Email cannot be empty.";
+valid=false;
+}
+
+if (isNaN(phone) || phone.length<10 || phone.length>11){
+document.getElementById("phoneError").innerHTML="Enter 10 or 11 digits only.";
+valid=false;
+}
+
+if (valid==true){
+document.getElementById("confirmation").innerHTML="Registration successful!";
+}
+}
+</script>
+
+</body>
+</html>
